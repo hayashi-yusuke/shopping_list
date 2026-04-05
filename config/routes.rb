@@ -1,8 +1,4 @@
 Rails.application.routes.draw do
-  get "items/index"
-  get "items/create"
-  get "items/destroy"
-  get "pages/top"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "pages#top"
   resources :items, only: [:index, :create, :destroy]
