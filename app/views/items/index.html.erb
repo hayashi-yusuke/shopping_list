@@ -1,2 +1,25 @@
-<h1>Items#index</h1>
-<p>Find me in app/views/items/index.html.erb</p>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>買い物リスト</title>
+  </head>
+  <body>
+    <h1>🛒 買い物リスト</h1>
+
+    <%# 投稿フォーム %>
+    <%= form_with url: items_path, method: :post do |f| %>
+      <%= f.text_field :name, placeholder: "商品名..." %>
+      <%= f.submit "追加" %>
+    <% end %>
+
+    <%# アイテム一覧 %>
+    <ul>
+      <% @items.each do |item| %>
+        <li>
+          <%= item.name %>
+          <%= button_to "削除", item_path(item), method: :delete %>
+        </li>
+      <% end %>
+    </ul>
+  </body>
+</html>
